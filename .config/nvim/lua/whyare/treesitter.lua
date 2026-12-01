@@ -6,32 +6,39 @@ vim.g._ts_force_sync_parsing = true -- https://github.com/neovim/neovim/issues/3
 
 require("nvim-treesitter.install").compilers = { "gcc", "clang" }
 
-require("nvim-treesitter").setup({
-    ensure_installed = {
-        "lua",
-        "vim",
-        "vimdoc",
-        -- QoL
-        "markdown",
-        "markdown_inline",
-        "c",
-        "cpp",
-        "python",
-        "rust",
+require("nvim-treesitter").install {
+    "lua",
+    "vim",
+    "vimdoc",
+    -- QoL
+    "markdown",
+    "markdown_inline",
+    "c",
+    "cpp",
+    "python",
+    "rust",
+}
+
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = '*',
+    callback = function() pcall(vim.treesitter.start) end,
+})
+
+require("nvim-treesitter-textobjects").setup({
+    select = {
+        -- Automatically jump forward to textobj, similar to targets.vim
+        lookahead = true,
     },
 })
 
--- textobjects is now configured separately
-require("nvim-treesitter-textobjects").setup({
-    select = {
-        enable = true,
-        -- Automatically jump forward to textobj, similar to targets.vim
-        lookahead = true,
-        keymaps = {
-            ["af"] = "@function.outer",
-            ["if"] = "@function.inner",
-            ["ac"] = "@class.outer",
-            ["ic"] = "@class.inner",
-        },
-    },
-})
+local select = require("nvim-treesitter-textobjects.select")
+for lhs, capture in pairs({
+    af = "@function.outer",
+    ["if"] = "@function.inner",
+    ac = "@class.outer",
+    ic = "@class.inner",
+}) do
+    vim.keymap.set({ "x", "o" }, lhs, function()
+        select.select_textobject(capture, "textobjects")
+    end)
+end
