@@ -17,6 +17,8 @@ require("nvim-treesitter").install {
     "cpp",
     "python",
     "rust",
+    "kotlin",
+    "ocaml",
 }
 
 vim.api.nvim_create_autocmd('FileType', {
