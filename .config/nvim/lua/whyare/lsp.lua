@@ -82,8 +82,8 @@ local configured_lsps = {
 local enabled_lsps  = {
     'ocamllsp',
     'gopls',
-    'pyright',
-    -- 'pylsp',
+    -- 'pyright',
+    'pylsp',
     -- 'ruff',
     'ts_ls',
     -- 'texlab',
@@ -92,6 +92,7 @@ local enabled_lsps  = {
     -- 'lua_ls',
     'tinymist',
     -- 'metals'
+    'kotlin_lsp'
 }
 
 local default_config = {}
