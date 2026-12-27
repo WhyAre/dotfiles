@@ -156,6 +156,7 @@ local plugins = {
         config = function()
             require("conform").setup({
                 formatters_by_ft = {
+                    python = { "ruff_organize_imports", "ruff_format" },
                     -- python = { "isort", "black" },
                     typescript = { "prettier" },
                     typescriptreact = { "prettier" },
