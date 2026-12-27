@@ -14,8 +14,7 @@
         "format": "{icon}",
         "show-special": true,
         "format-icons": {
-            "10": "t",
-            "special:messages": "t"
+            "10": "t"
         }
     },
     "hyprland/workspaces#windows": {
