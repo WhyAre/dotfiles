@@ -2,7 +2,8 @@ local mainMod = "SUPER"
 local terminal = "wezterm"
 local menu = "rofi -show combi"
 
-hl.monitor({ output = "HDMI-A-2", mode = "2560x1440@60", position = "0x0", scale = 1.333333 })
+hl.monitor({ output = "HDMI-A-2", mode = "2560x1440@60", position = "0x0", scale = 1.333333,
+  cm = "srgb", bitdepth = 8, supports_hdr = -1, supports_wide_color = -1 })
 hl.monitor({ output = "eDP-1", mode = "1920x1080@60", position = "1920x360", scale = 1.5 })
 hl.workspace_rule({ workspace = "m[HDMI-A-2]", gaps_in = 0,
   gaps_out = { top = 0, right = 0, bottom = 0, left = 0 } })
@@ -63,7 +64,8 @@ hl.config({
 
 hl.window_rule({ match = { class = "^(Todoist)$" }, workspace = "4 silent" })
 hl.window_rule({ match = { class = "^(org.telegram.desktop)$" }, workspace = "10 silent" })
-hl.window_rule({ match = { class = "^(discord)$" }, workspace = "10 silent" })
+hl.window_rule({ match = { class = "^(discord|com\\.discordapp\\.Discord)$" },
+  workspace = "10 silent" })
 
 -- Basics
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
@@ -86,9 +88,10 @@ local function setLayout(layout)
   return function()
     local ws = activeWorkspace()
     if not ws then return end
-    local target = ws.special and tostring(ws.name) or "name:" .. tostring(ws.name)
+    local target = ws.special and tostring(ws.name) or tostring(ws.id)
     local borderSize = layout == "monocle" and 0 or 3
     hl.workspace_rule({ workspace = target, layout = layout, border_size = borderSize })
+    hl.config({ general = { layout = "monocle" } })
     hl.exec_scheduled_prop_refresh_immediately()
   end
 end
