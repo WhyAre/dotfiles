@@ -11,9 +11,11 @@ end
 
 set -l ls_flags  "--color=auto --classify --group-directories-first"
 if type -q eza
-    alias ls="eza $ls_flags -g --sort=age"
+    alias ls="eza $ls_flags --group"
+    alias lt="eza $ls_flags --group --sort=age"
 else
-    alias ls="ls $ls_flags -h"
+    alias ls="ls $ls_flags --human-readable"
+    alias lt="ls $ls_flags --human-readable -t"
 end
 
 # [[ Editor ]]
@@ -75,7 +77,9 @@ alias cp "cp -iv"
 alias tmux "tmux -u"  # Unicode for tmux
 
 # [[ Environment ]]
-if type -q chromium
+if type -q vivaldi-stable
+    set -gx BROWSER (command -v vivaldi-stable)
+else if type -q chromium
     set -gx BROWSER (command -v chromium)
 else if type -q firefox
     set -gx BROWSER (command -v firefox)
@@ -89,7 +93,7 @@ fish_add_path -g ~/.bin
 fish_add_path -g ~/.local/bin
 fish_add_path -g ~/go/bin
 fish_add_path -g ~/.cargo/bin
-fish_add_path -g /usr/local/texlive/2025/bin/x86_64-linux
+fish_add_path -g /usr/local/texlive/2026/bin/x86_64-linux
 fish_add_path -g ~/.elan/bin
 fish_add_path -g ~/.ghcup/bin
 fish_add_path -g ~/.cabal/bin
@@ -97,6 +101,7 @@ fish_add_path -g ~/.local/share/coursier/bin
 fish_add_path -g ~/.local/share/JetBrains/Toolbox/scripts
 fish_add_path -g /opt/kotlinc/bin
 fish_add_path -g ~/.local/share/pnpm/bin
+fish_add_path -g ~/.opencode/bin
 
 # Starship
 if type -q starship
