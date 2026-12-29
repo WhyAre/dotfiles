@@ -5,9 +5,9 @@ local function callback(ok, msg)
         if ok then
             vim.cmd.checktime()
         elseif msg and msg ~= '' then
-            vim.api.nvim_err_writeln(msg)
+            vim.api.nvim_echo({ { msg } }, true, { err = true })
         else
-            vim.api.nvim_err_writeln 'Something in the async write failed, not sure what'
+            vim.api.nvim_echo({ { 'Something in the async write failed, not sure what' } }, true, { err = true })
         end
     end)
 end
@@ -15,21 +15,21 @@ end
 local function async_write(filename, data)
     local status = true
     local msg = ''
-    local fd, omsg, _ = vim.loop.fs_open(filename, 'w', 438)
+    local fd, omsg, _ = vim.uv.fs_open(filename, 'w', 438)
     if not fd then
         status, msg = false, ('Failed to open: %s\n%s'):format(filename, omsg)
     else
-        local ok, wmsg, _ = vim.loop.fs_write(fd, data, 0)
+        local ok, wmsg, _ = vim.uv.fs_write(fd, data, 0)
         if not ok then
             status, msg = false, ('Failed to write: %s\n%s'):format(filename, wmsg)
         end
     end
-    assert(vim.loop.fs_close(fd))
+    assert(vim.uv.fs_close(fd))
     return status, msg
 end
 
 vim.api.nvim_create_user_command('AsyncWrite', function()
-    local work = vim.loop.new_work(async_write, callback)
+    local work = vim.uv.new_work(async_write, callback)
     local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
     work:queue(vim.api.nvim_buf_get_name(0), table.concat(lines, '\n'))
 end, {})

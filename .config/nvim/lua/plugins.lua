@@ -178,8 +178,8 @@ local plugins = {
             'nvim-treesitter/nvim-treesitter-textobjects',
         },
         branch = "main",
-        lazy = false,
         build = ":TSUpdate",
+        lazy = false,
         config = function()
             require('whyare.treesitter')
         end,

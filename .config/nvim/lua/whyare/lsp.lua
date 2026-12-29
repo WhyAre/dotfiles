@@ -1,8 +1,10 @@
 vim.diagnostic.config({
-    float = {
-        border = _border,
-    },
     virtual_text = true,
+    jump = {
+        on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+        end,
+    },
     -- virtual_lines = {
     --     current_line = true,
     -- },
@@ -19,8 +21,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
             require("conform").format({lsp_format="fallback"})
         end, { desc = 'Format' })
         vim.keymap.set("n", "<leader>lr", vim.lsp.buf.rename, { desc = 'Rename' })
-        vim.keymap.set("n", ']d', vim.diagnostic.goto_next, { desc = 'Next error' })
-        vim.keymap.set("n", '[d', vim.diagnostic.goto_prev, { desc = 'Previous error' })
         -- vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = 'Open definition' })
         vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = 'Go to declaration' })
         vim.keymap.set("n", "<leader>lh", function()
