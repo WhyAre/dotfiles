@@ -509,11 +509,11 @@ local plugins = {
     },
 
     {
-        'glepnir/template.nvim',
+        'nvimdev/template.nvim',
         cmd = {'Template', 'TemProject'},
         config = function()
             require('template').setup({
-                temp_dir = "~/.config/nvim/templates"
+                temp_dir = vim.fs.joinpath(vim.fn.stdpath('config'), 'templates')
             })
         end
     },
