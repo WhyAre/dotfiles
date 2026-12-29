@@ -15,18 +15,25 @@ vim.keymap.set("n", "<leader>li", '<cmd>LspInfo<CR>', { desc = "LSP Info" })
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('whyare-lsp-attach', { clear = true }),
     callback = function(args)
-        vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action, { desc = 'Code actions' })
-        vim.keymap.set("n", "<leader>lo", vim.diagnostic.open_float, { desc = 'Diagnostics' })
+        vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action, { buffer = args.buf, desc = 'Code actions' })
+        vim.keymap.set("n", "<leader>lo", vim.diagnostic.open_float, { buffer = args.buf, desc = 'Diagnostics' })
         vim.keymap.set("n", "<leader>lf", function()
             require("conform").format({lsp_format="fallback"})
-        end, { desc = 'Format' })
-        vim.keymap.set("n", "<leader>lr", vim.lsp.buf.rename, { desc = 'Rename' })
+        end, { buffer = args.buf, desc = 'Format' })
+        vim.keymap.set("n", "<leader>lr", vim.lsp.buf.rename, { buffer = args.buf, desc = 'Rename' })
         -- vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = 'Open definition' })
-        vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = 'Go to declaration' })
+        vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = args.buf, desc = 'Go to declaration' })
+        local goto_definition = vim.lsp.buf.definition
+        local has_snacks, snacks = pcall(require, 'snacks')
+        if has_snacks then
+            goto_definition = snacks.picker.lsp_definitions
+        end
+        vim.keymap.set("n", "gd", goto_definition, { buffer = args.buf, desc = 'Goto Definition' })
+        vim.keymap.set("n", "<c-]>", goto_definition, { buffer = args.buf, desc = 'Goto Definition' })
         vim.keymap.set("n", "<leader>lh", function()
             local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
             vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = 0 })
-        end, { desc = 'Toggle inlay hints' })
+        end, { buffer = args.buf, desc = 'Toggle inlay hints' })
 
         local bufnr = args.buf
         local client = vim.lsp.get_client_by_id(args.data.client_id)

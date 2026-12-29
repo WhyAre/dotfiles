@@ -500,8 +500,6 @@ local plugins = {
             -- LSP
             { "<leader>ld", function() Snacks.picker.diagnostics() end, desc = "Diagnostics" },
             { "<leader>lD", function() Snacks.picker.diagnostics_buffer() end, desc = "Buffer Diagnostics" },
-            { "gd", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
-            { "<c-]>", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
             { "gI", function() Snacks.picker.lsp_implementations() end, desc = "Goto Implementation" },
             { "gy", function() Snacks.picker.lsp_type_definitions() end, desc = "Goto T[y]pe Definition" },
             -- { "gr", function() Snacks.picker.lsp_references() end, nowait = true, desc = "References" },
