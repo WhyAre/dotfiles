@@ -400,18 +400,6 @@ local plugins = {
     },
 
     {
-        'chomosuke/typst-preview.nvim',
-        ft = 'typst',
-        version = '1.*',
-        opts = {
-            dependencies_bin = {
-                ['tinymist'] = 'tinymist',
-                ['websocat'] = nil
-            },
-        },
-    },
-
-    {
       "epwalsh/obsidian.nvim",
       version = "*",  -- recommended, use latest release instead of latest commit
       lazy = true,
