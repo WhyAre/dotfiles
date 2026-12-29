@@ -335,8 +335,6 @@ local plugins = {
     {
         'mfussenegger/nvim-dap',
         config = function()
-            require("dapui").setup()
-
             vim.keymap.set("n", "<F1>", require'dap'.toggle_breakpoint)
             vim.keymap.set("n", "<F2>", require'dap'.continue)
             vim.keymap.set("n", "<F3>", require'dap'.step_over)
