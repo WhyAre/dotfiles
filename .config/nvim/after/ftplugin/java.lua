@@ -5,14 +5,6 @@ local config = {
         java = {
             inlayHints = { parameterNames = { enabled = "all" } },
             signatureHelp = { enabled = true },
-            configuration = {
-                runtimes = {
-                    {
-                        name = "JavaSE-21",
-                        path = "/usr/lib64/jvm/java-21-openjdk-21/",
-                    },
-                }
-            },
         }
     }
 }
